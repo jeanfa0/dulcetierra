@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dulce Tierra – Postres Artesanales</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:wght@400;500&family=Nunito:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5EDD8;
+    --warm-white: #FBF6EC;
+    --brown-dark: #3B2314;
+    --brown-mid: #6B3D2A;
+    --brown-light: #A0623A;
+    --terracotta: #C4683F;
+    --sage: #7A8C6E;
+    --sage-light: #B2C2A3;
+    --dusty-rose: #C4917A;
+    --sand: #D9C5A3;
+    --text-main: #2E1B0E;
+    --text-muted: #7A5C46;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(245, 237, 216, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(107,61,42,0.12);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--brown-dark);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--terracotta); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brown-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .nav-cart {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--brown-dark);
+    color: var(--cream);
+    padding: 0.55rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cart:hover { background: var(--brown-mid); transform: scale(1.03); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5% 5% 5% 7%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sage-light);
+    color: var(--brown-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.08;
+    color: var(--brown-dark);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero-title em { color: var(--terracotta); font-style: italic; }
+
+  .hero-desc {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: #fff;
+    padding: 0.9rem 2.2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(196,104,63,0.35);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--brown-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(196,104,63,0.4); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--brown-dark);
+    padding: 0.9rem 2.2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: 2px solid var(--sand);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--brown-mid); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--brown-dark);
+    font-weight: 700;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    animation: fadeIn 1s ease 0.2s both;
+  }
+
+  /* Large decorative circle background */
+  .hero-circle {
+    position: absolute;
+    width: 540px;
+    height: 540px;
+    background: radial-gradient(circle, var(--sand) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  /* SVG Illustration */
+  .hero-illustration {
+    position: relative;
+    z-index: 2;
+    width: 420px;
+    max-width: 90%;
+  }
+
+  /* Floating elements */
+  .float-el {
+    position: absolute;
+    z-index: 3;
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 0.8rem 1rem;
+    box-shadow: 0 8px 32px rgba(59,35,20,0.12);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--brown-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: float 4s ease-in-out infinite;
+  }
+  .float-el.top-left { top: 25%; left: 4%; animation-delay: 0s; }
+  .float-el.bottom-right { bottom: 20%; right: 4%; animation-delay: 2s; }
+  .float-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; }
+
+  /* Leaf decorations */
+  .leaf-deco {
+    position: absolute;
+    opacity: 0.18;
+  }
+  .leaf-deco.l1 { top: 15%; left: 2%; font-size: 3rem; transform: rotate(-20deg); }
+  .leaf-deco.l2 { bottom: 10%; right: 8%; font-size: 2rem; transform: rotate(30deg); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 7%; }
+
+  .section-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--brown-dark);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--terracotta); font-style: italic; }
+  .section-sub {
+    font-family: 'Lora', serif;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  /* ── DIVIDER WAVE ── */
+  .wave-divider { line-height: 0; }
+  .wave-divider svg { display: block; width: 100%; }
+
+  /* ── FEATURED STRIP ── */
+  .featured-strip {
+    background: var(--brown-dark);
+    padding: 1.2rem 0;
+    overflow: hidden;
+  }
+  .strip-track {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+  .strip-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--sand);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    font-weight: 400;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .strip-dot { color: var(--terracotta); font-size: 1.2rem; }
+
+  /* ── PRODUCTS ── */
+  .products-section { background: var(--warm-white); }
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .filter-pill {
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1.5px solid var(--sand);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-pill.active, .filter-pill:hover {
+    background: var(--brown-dark);
+    border-color: var(--brown-dark);
+    color: var(--cream);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: var(--cream);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(59,35,20,0.12); }
+
+  .product-img-wrap {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    background: var(--sand);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--sage);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+  }
+  .product-tag.new { background: var(--terracotta); }
+  .product-fav {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px; height: 34px;
+    background: var(--warm-white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    transition: transform 0.2s;
+  }
+  .product-fav:hover { transform: scale(1.2); }
+
+  .product-info { padding: 1.3rem 1.4rem 1.5rem; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--brown-dark);
+    margin-bottom: 0.3rem;
+  }
+  .product-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--brown-dark);
+  }
+  .product-price span { font-size: 0.75rem; color: var(--text-muted); font-family: 'Nunito', sans-serif; }
+  .add-btn {
+    background: var(--terracotta);
+    color: #fff;
+    border: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .add-btn:hover { background: var(--brown-mid); transform: scale(1.05); }
+
+  /* ── ABOUT SECTION ── */
+  .about-section {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-img-card {
+    background: var(--sand);
+    border-radius: 24px;
+    width: 300px; height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7rem;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 20px 60px rgba(59,35,20,0.15);
+  }
+  .about-blob {
+    position: absolute;
+    width: 340px; height: 340px;
+    background: var(--sage-light);
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    top: 50%; left: 50%;
+    transform: translate(-60%, -50%);
+    z-index: 1;
+    opacity: 0.5;
+    animation: blobAnim 8s ease-in-out infinite;
+  }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .value-card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 1.2rem;
+    border: 1px solid rgba(107,61,42,0.08);
+  }
+  .value-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .value-title { font-weight: 500; font-size: 0.9rem; color: var(--brown-dark); margin-bottom: 0.2rem; }
+  .value-text { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background: var(--sage); padding: 5rem 7%; }
+  .testimonials-section .section-label { color: var(--sage-light); }
+  .testimonials-section .section-title { color: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 1.8rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(6px);
+  }
+  .testi-stars { color: #F5C842; margin-bottom: 1rem; font-size: 0.9rem; letter-spacing: 2px; }
+  .testi-text {
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    color: var(--cream);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 0.7rem; }
+  .testi-avatar {
+    width: 36px; height: 36px;
+    background: var(--sand);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .testi-name { font-size: 0.85rem; font-weight: 500; color: var(--cream); }
+  .testi-loc { font-size: 0.75rem; color: rgba(245,237,216,0.65); }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-section {
+    background: var(--warm-white);
+    text-align: center;
+    padding: 5rem 7%;
+  }
+  .newsletter-box {
+    background: var(--brown-dark);
+    border-radius: 28px;
+    padding: 4rem;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-box::before {
+    content: '🌿';
+    position: absolute;
+    font-size: 8rem;
+    top: -1rem;
+    right: -1rem;
+    opacity: 0.1;
+    transform: rotate(20deg);
+  }
+  .newsletter-box .section-title { color: var(--cream); margin-bottom: 0.5rem; }
+  .newsletter-sub { color: var(--sand); font-size: 0.95rem; margin-bottom: 2rem; }
+  .newsletter-form {
+    display: flex;
+    gap: 0.7rem;
+    max-width: 450px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .newsletter-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.85rem 1.3rem;
+    border-radius: 100px;
+    border: none;
+    background: rgba(245,237,216,0.12);
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+    border: 1.5px solid rgba(217,197,163,0.2);
+    transition: border-color 0.2s;
+  }
+  .newsletter-input::placeholder { color: rgba(245,237,216,0.4); }
+  .newsletter-input:focus { border-color: var(--terracotta); }
+  .newsletter-btn {
+    background: var(--terracotta);
+    color: #fff;
+    padding: 0.85rem 1.8rem;
+    border-radius: 100px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .newsletter-btn:hover { background: var(--brown-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown-dark);
+    color: var(--sand);
+    padding: 4rem 7% 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 0.8rem; display: block; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(217,197,163,0.65); line-height: 1.7; max-width: 240px; }
+  .footer-col h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cream); margin-bottom: 1rem; font-weight: 500; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col a { font-size: 0.85rem; color: rgba(217,197,163,0.65); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid rgba(217,197,163,0.12);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: rgba(217,197,163,0.4);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes blobAnim {
+    0%, 100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+    50%       { border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 340px; }
+    .hero-circle { width: 300px; height: 300px; }
+    .hero-illustration { width: 250px; }
+    .float-el { display: none; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-visual { height: 280px; }
+    .about-img-card { width: 200px; height: 250px; font-size: 5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 1rem 4%; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 5%; }
+    .nav-links { display: none; }
+    .products-header { flex-direction: column; align-items: flex-start; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Cart notification */
+  .cart-notif {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--brown-dark);
+    color: var(--cream);
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .cart-notif.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dulce <span>Tierra</span></div>
+  <ul class="nav-links">
+    <li><a href="#productos">Postres</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cart" id="cartBtn">
+    🛒 <span id="cartCount">0</span> items
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🌿 Hecho con amor artesanal</div>
+    <h1 class="hero-title">
+      Postres que<br>cuentan una <em>historia</em>
+    </h1>
+    <p class="hero-desc">
+      Tortas, cupcakes, pie de manzana, galletas y más — preparados cada día con ingredientes naturales, recetas de familia y mucho cariño.
+    </p>
+    <div class="hero-buttons">
+      <a href="#productos" class="btn-primary">Ver postres 🍰</a>
+      <a href="#nosotros" class="btn-secondary">Nuestra historia</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">+80</div>
+        <div class="stat-label">Recetas únicas</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Natural</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Clientes felices</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-circle"></div>
+    <div class="leaf-deco l1">🍃</div>
+    <div class="leaf-deco l2">🌿</div>
+
+    <!-- Floating cards -->
+    <div class="float-el top-left">
+      <div class="float-dot"></div>
+      Recién horneado hoy
+    </div>
+    <div class="float-el bottom-right">
+      🚚 Entrega a domicilio
+    </div>
+
+    <!-- Main hero illustration -->
+    <svg class="hero-illustration" viewBox="0 0 380 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cake base plate -->
+      <ellipse cx="190" cy="370" rx="130" ry="18" fill="#D9C5A3" opacity="0.6"/>
+      <!-- Cake stand -->
+      <rect x="175" y="340" width="30" height="30" rx="4" fill="#A0623A"/>
+      <ellipse cx="190" cy="340" rx="50" ry="10" fill="#A0623A"/>
+      <!-- Cake body layer 1 -->
+      <rect x="100" y="230" width="180" height="110" rx="16" fill="#C4917A"/>
+      <!-- Cake body layer 2 -->
+      <rect x="115" y="155" width="150" height="85" rx="14" fill="#E8B89A"/>
+      <!-- Frosting drips layer 1 -->
+      <path d="M100 230 Q110 218 120 230 Q130 218 140 230 Q150 218 160 230 Q170 218 180 230 Q190 218 200 230 Q210 218 220 230 Q230 218 240 230 Q250 218 260 230 Q270 218 280 230" stroke="#FBF6EC" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- Frosting drips layer 2 -->
+      <path d="M115 155 Q123 143 131 155 Q139 143 147 155 Q155 143 163 155 Q171 143 179 155 Q187 143 195 155 Q203 143 211 155 Q219 143 227 155 Q235 143 243 155 Q251 143 257 155 Q263 143 265 155" stroke="#FBF6EC" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- Top cream layer -->
+      <ellipse cx="190" cy="155" rx="75" ry="22" fill="#FBF6EC"/>
+      <!-- Berries on top -->
+      <circle cx="162" cy="145" r="10" fill="#C4683F"/>
+      <circle cx="185" cy="140" r="12" fill="#C4683F"/>
+      <circle cx="210" cy="143" r="9" fill="#A0623A"/>
+      <circle cx="228" cy="148" r="8" fill="#C4683F"/>
+      <!-- Leaves on top -->
+      <ellipse cx="175" cy="132" rx="8" ry="4" fill="#7A8C6E" transform="rotate(-30 175 132)"/>
+      <ellipse cx="200" cy="128" rx="9" ry="4" fill="#7A8C6E" transform="rotate(20 200 128)"/>
+      <!-- Cake decorative lines -->
+      <line x1="100" y1="270" x2="280" y2="270" stroke="#B2765A" stroke-width="1.5" opacity="0.4"/>
+      <line x1="100" y1="300" x2="280" y2="300" stroke="#B2765A" stroke-width="1.5" opacity="0.4"/>
+      <!-- Stars / sprinkles -->
+      <circle cx="130" cy="255" r="3" fill="#F5C842" opacity="0.7"/>
+      <circle cx="255" cy="280" r="3" fill="#F5C842" opacity="0.7"/>
+      <circle cx="145" cy="295" r="2" fill="#F5C842" opacity="0.6"/>
+      <circle cx="240" cy="250" r="2.5" fill="#B2C2A3" opacity="0.7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="featured-strip">
+  <div class="strip-track">
+    <div class="strip-item"><span class="strip-dot">✦</span> Tortas artesanales</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Cupcakes personalizados</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Pie de manzana</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Galletas de mantequilla</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Sin conservantes</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Envío a domicilio</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Tortas artesanales</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Cupcakes personalizados</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Pie de manzana</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Galletas de mantequilla</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Sin conservantes</div>
+    <div class="strip-item"><span class="strip-dot">✦</span> Envío a domicilio</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="productos">
+  <div class="products-header">
+    <div>
+      <div class="section-label">Lo que horneamos</div>
+      <h2 class="section-title">Nuestros <em>postres</em></h2>
+    </div>
+    <div class="filter-pills">
+      <button class="filter-pill active" onclick="filterProducts('todos', this)">Todos</button>
+      <button class="filter-pill" onclick="filterProducts('tortas', this)">Tortas</button>
+      <button class="filter-pill" onclick="filterProducts('cupcakes', this)">Cupcakes</button>
+      <button class="filter-pill" onclick="filterProducts('pies', this)">Pies</button>
+      <button class="filter-pill" onclick="filterProducts('galletas', this)">Galletas</button>
+    </div>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <div class="product-card" data-cat="tortas">
+      <div class="product-img-wrap" style="background:#E8C9B0;">
+        🎂
+        <span class="product-tag new">Nuevo</span>
+        <button class="product-fav">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Torta de Chocolate y Naranja</div>
+        <div class="product-desc">Bizcocho húmedo con ganache de chocolate 70% y ralladura de naranja fresca.</div>
+        <div class="product-footer">
+          <div class="product-price">S/ 85 <span>/ entera</span></div>
+          <button class="add-btn" onclick="addToCart('Torta de Chocolate')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="cupcakes">
+      <div class="product-img-wrap" style="background:#F0D9C8;">
+        🧁
+        <span class="product-tag" style="background:var(--dusty-rose)">Popular</span>
+        <button class="product-fav">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Cupcakes de Vainilla y Fresa</div>
+        <div class="product-desc">Esponjosos y con frosting de queso crema, decorados con fresas naturales.</div>
+        <div class="product-footer">
+          <div class="product-price">S/ 38 <span>/ 6 unid.</span></div>
+          <button class="add-btn" onclick="addToCart('Cupcakes de Vainilla')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="pies">
+      <div class="product-img-wrap" style="background:#D9C4A0;">
+        🥧
+        <span class="product-tag" style="background:var(--brown-light)">Clásico</span>
+        <button class="product-fav">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Pie de Manzana Clásico</div>
+        <div class="product-desc">Manzanas caramelizadas con canela y clavo, en masa mantecada casera dorada.</div>
+        <div class="product-footer">
+          <div class="product-price">S/ 55 <span>/ entero</span></div>
+          <button class="add-btn" onclick="addToCart('Pie de Manzana')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="galletas">
+      <div class="product-img-wrap" style="background:#EDD9B8;">
+        🍪
+        <button class="product-fav">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Galletas de Avena y Miel</div>
+        <div class="product-desc">Crujientes por fuera, suaves por dentro. Con pepas de chocolate y nueces.</div>
+        <div class="product-footer">
+          <div class="product-price">S/ 22 <span>/ 12 unid.</span></div>
+          <button class="add-btn" onclick="addToCart('Galletas de Avena')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tortas">
+      <div class="product-img-wrap" style="background:#E0C8C0;">
+        🎂
+        <span class="product-tag new">Temporada</span>
+        <button class="product-fav">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Torta Tres Leches</div>
+        <div class="product-desc">La receta de siempre: empapada en crema de tres leches y nata fresca.</div>
+        <div class="product-footer">
+          <div class="product-price">S/ 75 <span>/ entera</span></div>
+          <button class="add-btn" onclick="addToCart('Torta Tres Leches')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="cupcakes">
+      <div class="product-img-wrap" style="background:#C8DABC;">
+        🧁
+        <button class="product-fav">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Cupcakes Red Velvet</div>
+        <div class="product-desc">Con su característico color y frosting de queso crema suave y dulce.</div>
+        <div class="product-footer">
+          <div class="product-price">S/ 42 <span>/ 6 unid.</span></div>
+          <button class="add-btn" onclick="addToCart('Cupcakes Red Velvet')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="nosotros">
+  <div class="about-visual">
+    <div class="about-blob"></div>
+    <div class="about-img-card">👩‍🍳</div>
+  </div>
+  <div>
+    <div class="section-label">Nuestra historia</div>
+    <h2 class="section-title">Horneado con <em>tradición</em> y amor</h2>
+    <p class="section-sub">
+      Dulce Tierra nació en una cocina familiar donde las recetas se pasan de generación en generación. Usamos solo ingredientes naturales, sin preservantes artificiales, porque creemos que los mejores postres saben a hogar.
+    </p>
+    <div class="about-values">
+      <div class="value-card">
+        <div class="value-icon">🌾</div>
+        <div class="value-title">Ingredientes naturales</div>
+        <div class="value-text">Sin colorantes ni conservantes artificiales.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤲</div>
+        <div class="value-title">100% artesanal</div>
+        <div class="value-text">Todo preparado a mano, con cariño real.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🚚</div>
+        <div class="value-title">Entrega fresca</div>
+        <div class="value-text">Horneamos el mismo día de tu pedido.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🎁</div>
+        <div class="value-title">Pedidos especiales</div>
+        <div class="value-text">Tortas personalizadas para tu ocasión.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="opiniones">
+  <div class="section-label">Lo que dicen</div>
+  <h2 class="section-title">Clientes <em style="color:var(--sage-light)">felices</em></h2>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"El pie de manzana es increíble, huele y sabe exactamente como el que hacía mi abuela. Ya pedí tres veces este mes."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Luciana M.</div>
+          <div class="testi-loc">Lima, Perú</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Pedí los cupcakes para el cumpleaños de mi hija y todos quedaron enamorados. Llegaron perfectos y fresquísimos."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div>
+          <div class="testi-name">Carlos R.</div>
+          <div class="testi-loc">Miraflores, Lima</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"La torta tres leches fue la estrella de la reunión. Ligera, húmeda, perfecta. Definitivamente mi pastelería favorita."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Valeria T.</div>
+          <div class="testi-loc">San Isidro, Lima</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="contacto">
+  <div class="newsletter-box">
+    <h2 class="section-title">¿Quieres saber qué <em>horneamos</em> hoy?</h2>
+    <p class="newsletter-sub">Suscríbete y recibe el menú del día, ofertas especiales y recetas en tu correo.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="tu@correo.com">
+      <button class="newsletter-btn">Suscribirme 🌿</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Dulce <span>Tierra</span></span>
+      <p>Postres artesanales hechos con ingredientes naturales y recetas de familia desde 2018.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Postres</h4>
+      <ul>
+        <li><a href="#">Tortas</a></li>
+        <li><a href="#">Cupcakes</a></li>
+        <li><a href="#">Pies</a></li>
+        <li><a href="#">Galletas</a></li>
+        <li><a href="#">Pedidos especiales</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nosotros</h4>
+      <ul>
+        <li><a href="#">Historia</a></li>
+        <li><a href="#">Ingredientes</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Delivery</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Dulce Tierra. Todos los derechos reservados.</span>
+    <span>Hecho con 🤎 en Lima, Perú</span>
+  </div>
+</footer>
+
+<!-- Cart notification -->
+<div class="cart-notif" id="cartNotif">
+  🛒 <span id="cartMsg">Agregado al carrito</span>
+</div>
+
+<script>
+  let cartItems = 0;
+
+  function addToCart(name) {
+    cartItems++;
+    document.getElementById('cartCount').textContent = cartItems;
+    const notif = document.getElementById('cartNotif');
+    document.getElementById('cartMsg').textContent = name + ' agregado ✓';
+    notif.classList.add('show');
+    setTimeout(() => notif.classList.remove('show'), 2500);
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'todos' || card.dataset.cat === cat) {
+        card.style.display = '';
+        card.style.animation = 'fadeUp 0.4s ease both';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Fav toggle
+  document.querySelectorAll('.product-fav').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = this.textContent === '🤍' ? '🩷' : '🤍';
+    });
+  });
+
+  // Smooth scroll for anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
